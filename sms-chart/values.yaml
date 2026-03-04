@@ -1,0 +1,14 @@
+namespace: sms
+
+postgres:
+  image: postgres:16
+  storage: 5Gi
+
+django:
+  image: srivenkatesh04/student-management-system:latest
+  replicas: 2
+  nodePort: 30007
+
+service:
+  postgresPort: 5432
+  djangoPort: 8000

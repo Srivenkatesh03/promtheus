@@ -1,0 +1,18 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: sms-monitor
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: sms-web
+  namespaceSelector:
+    matchNames:
+      - sms
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s
